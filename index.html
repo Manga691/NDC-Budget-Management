@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <title>NDC Budget </title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: #1a1a1a;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      direction: ltr;
+    }
+    .wrapper {
+      max-width: 1000px;
+      margin: auto;
+      background: #2c2c2c;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    h1, h2 {
+      margin-top: 0;
+      color: #ffffff;
+      font-weight: 500;
+    }
+    h1 {
+      font-size: 2em;
+      border-bottom: 2px solid #007bff;
+      padding-bottom: 10px;
+    }
+    .flex {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .card {
+      flex: 1;
+      min-width: 280px;
+      background: #2c2c2c;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      border: 1px solid #3a3a3a;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    label {
+      display: block;
+      margin: 8px 0 5px;
+      font-weight: 500;
+      color: #e0e0e0;
+    }
+    input, select, button, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #4a4a4a;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+      background: #3a3a3a;
+      color: #e0e0e0;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    }
+    button {
+      cursor: pointer;
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      border: none;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #0056b3, #003d80);
+    }
+    .small {
+      font-size: 12px;
+      color: #b0b0b0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 14px;
+      background: #2c2c2c;
+      border: 1px solid #3a3a3a;
+    }
+    th, td {
+      padding: 10px 8px;
+      border: 1px solid #4a4a4a;
+      text-align: center;
+      color: #e0e0e0;
+    }
+    th {
+      background: #3a3a3a;
+      font-weight: 500;
+    }
+    .summary {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .summary .box {
+      flex: 1;
+      min-width: 220px;
+      background: #2c2c2c;
+      border: 1px solid #3a3a3a;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    .green { color: #28a745; }
+    .red { color: #dc3545; }
+    .orange { color: #ffc107; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: #4a4a4a;
+      border-radius: 12px;
+      font-size: 11px;
+      margin-right: 5px;
+      color: #e0e0e0;
+    }
+    .note {
+      background: #3a3a3a;
+      border: 1px solid #4a4a4a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: #e0e0e0;
+    }
+    .actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+    .clear-btn {
+      background: linear-gradient(135deg, #dc3545, #a71d2a);
+    }
+    .clear-btn:hover {
+      background: linear-gradient(135deg, #a71d2a, #7a1a1f);
+    }
+    .dashboard-btn {
+      background: linear-gradient(135deg, #28a745, #1e7e34);
+    }
+    .dashboard-btn:hover {
+      background: linear-gradient(135deg, #1e7e34, #155724);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <h1>Nashar Budget Tracker</h1>
+    <p class="note">
+      Start of the month: Enter your initial balance. Whenever you add money during the month, record it as an "Addition".  
+      Each time you spend, log it with a description. You'll see the current balance, expenses, and their distribution in the Dashboard.
+    </p>
+
+    <div class="summary">
+      <div class="box">
+        <div>Initial Balance</div>
+        <div id="displayInitial" class="green" style="font-size: 1.5em;">0</div>
+      </div>
+      <div class="box">
+        <div>Total Additions</div>
+        <div id="displayAdds" class="green" style="font-size: 1.5em;">0</div>
+      </div>
+      <div class="box">
+        <div>Total Expenses</div>
+        <div id="displayExpenses" class="red" style="font-size: 1.5em;">0</div>
+      </div>
+      <div class="box">
+        <div>Current Balance</div>
+        <div id="displayCurrent" class="orange" style="font-size: 1.5em;">0</div>
+      </div>
+    </div>
+
+    <div class="flex">
+      <!-- Initial Balance -->
+      <div class="card" style="flex: 1 1 300px;">
+        <h2>Initial Balance</h2>
+        <label for="initialAmount">Amount</label>
+        <input type="number" id="initialAmount" placeholder="e.g., 5000" />
+        <button id="saveInitial">Save Balance</button>
+        <div class="small">Automatically saved in the browser.</div>
+      </div>
+
+      <!-- Add Money -->
+      <div class="card" style="flex: 1 1 300px;">
+        <h2>Add Money (Income)</h2>
+        <form id="addForm">
+          <label for="addAmount">Amount</label>
+          <input type="number" id="addAmount" required placeholder="e.g., 2000" />
+          <label for="addSource">Source / Description</label>
+          <input type="text" id="addSource" required placeholder="e.g., Extra salary" />
+          <label for="addDate">Date</label>
+          <input type="date" id="addDate" required />
+          <button type="submit">Add</button>
+        </form>
+      </div>
+
+      <!-- Add Expense -->
+      <div class="card" style="flex: 1 1 300px;">
+        <h2>Add Expense</h2>
+        <form id="expenseForm">
+          <label for="expenseAmount">Amount</label>
+          <input type="number" id="expenseAmount" required placeholder="e.g., 150" />
+          <label for="expenseDesc">Description</label>
+          <input type="text" id="expenseDesc" required placeholder="e.g., Gas or Food" />
+          <label for="expenseDate">Date</label>
+          <input type="date" id="expenseDate" required />
+          <button type="submit">Record Expense</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="clearAll" class="clear-btn">Clear All Data</button>
+      <button id="sendDashboard" class="dashboard-btn">Send Dashboard</button>
+    </div>
+
+    <h2>Additions Log</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Source / Description</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="addsTable"></tbody>
+    </table>
+
+    <h2>Expenses Log</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Amount</th>
+          <th>Description</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="expensesTable"></tbody>
+    </table>
+
+  </div>
+
+  <script>
+    // Retrieve from localStorage or initialize
+    let initial = parseFloat(localStorage.getItem('initial')) || 0;
+    let additions = JSON.parse(localStorage.getItem('additions') || '[]');
+    let expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+
+    // Webhook URLs
+    const addWebhook = 'https://discord.com/api/webhooks/1401344820361953330/t9tPmjenl2E5U5gKcV9BPDSA_-VPHFkrN3x13QoJ0dunf2nD7w6nHuJuhBn3nmCO4aa_';
+    const expenseWebhook = 'https://discord.com/api/webhooks/1401345237430829168/rID0SskK5USb0tkJTPuMIxeVZ6E5gUQVNFDtq6ibt0DcG7RjWx6ht_Cy7FuP7pxXWDly';
+    const dashboardWebhook = 'https://discord.com/api/webhooks/1401345526443540561/kclohY-XsuHVhrBgnXra0XLS2b2ELiBMQ6ww7pEoDmVES-V1MFuc5ZcPa7L5MT3HgJPW';
+
+    // Display elements
+    const displayInitial = document.getElementById('displayInitial');
+    const displayAdds = document.getElementById('displayAdds');
+    const displayExpenses = document.getElementById('displayExpenses');
+    const displayCurrent = document.getElementById('displayCurrent');
+
+    function format(n) { return (Math.round(n * 100) / 100).toLocaleString(); }
+
+    // Function to send webhook notification
+    async function sendWebhook(url, message) {
+      try {
+        await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: message })
+        });
+      } catch (error) {
+        console.error('Error sending webhook:', error);
+      }
+    }
+
+    function recalcAndRender() {
+      const totalAdds = additions.reduce((s, v) => s + v.amount, 0);
+      const totalExpenses = expenses.reduce((s, v) => s + v.amount, 0);
+      const current = initial + totalAdds - totalExpenses;
+
+      displayInitial.textContent = format(initial);
+      displayAdds.textContent = format(totalAdds);
+      displayExpenses.textContent = format(totalExpenses);
+      displayCurrent.textContent = format(current);
+
+      renderAddsTable();
+      renderExpensesTable();
+    }
+
+    function saveAll() {
+      localStorage.setItem('initial', initial);
+      localStorage.setItem('additions', JSON.stringify(additions));
+      localStorage.setItem('expenses', JSON.stringify(expenses));
+    }
+
+    // Save initial balance
+    document.getElementById('saveInitial').addEventListener('click', () => {
+      const val = parseFloat(document.getElementById('initialAmount').value);
+      if (!isNaN(val)) {
+        initial = val;
+        saveAll();
+        recalcAndRender();
+      }
+    });
+
+    // Add money
+    document.getElementById('addForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('addAmount').value);
+      const source = document.getElementById('addSource').value.trim();
+      const date = document.getElementById('addDate').value;
+      if (!isNaN(amount) && source && date) {
+        additions.push({ amount, source, date });
+        saveAll();
+        await sendWebhook(addWebhook, `New Addition: ${format(amount)} - Source: ${source} - Date: ${date}`);
+        e.target.reset();
+        recalcAndRender();
+      }
+    });
+
+    // Add expense
+    document.getElementById('expenseForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const amount = parseFloat(document.getElementById('expenseAmount').value);
+      const desc = document.getElementById('expenseDesc').value.trim();
+      const date = document.getElementById('expenseDate').value;
+      if (!isNaN(amount) && desc && date) {
+        expenses.push({ amount, desc, date });
+        saveAll();
+        await sendWebhook(expenseWebhook, `New Expense: ${format(amount)} - Description: ${desc} - Date: ${date}`);
+        e.target.reset();
+        recalcAndRender();
+      }
+    });
+
+    // Send dashboard
+    document.getElementById('sendDashboard').addEventListener('click', async () => {
+      const totalAdds = additions.reduce((s, v) => s + v.amount, 0);
+      const totalExpenses = expenses.reduce((s, v) => s + v.amount, 0);
+      const current = initial + totalAdds - totalExpenses;
+      const message = `Dashboard Summary:\n- Initial Balance: ${format(initial)}\n- Total Additions: ${format(totalAdds)}\n- Total Expenses: ${format(totalExpenses)}\n- Current Balance: ${format(current)}`;
+      await sendWebhook(dashboardWebhook, message);
+    });
+
+    // Tables
+    function renderAddsTable() {
+      const tbody = document.getElementById('addsTable');
+      tbody.innerHTML = '';
+      additions.slice().reverse().forEach(a => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${format(a.amount)}</td>
+          <td>${a.source}</td>
+          <td>${a.date}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderExpensesTable() {
+      const tbody = document.getElementById('expensesTable');
+      tbody.innerHTML = '';
+      expenses.slice().reverse().forEach(e => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${format(e.amount)}</td>
+          <td>${e.desc}</td>
+          <td>${e.date}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Clear all data
+    document.getElementById('clearAll').addEventListener('click', () => {
+      if (confirm('Are you sure you want to clear all data?')) {
+        initial = 0;
+        additions = [];
+        expenses = [];
+        saveAll();
+        recalcAndRender();
+      }
+    });
+
+    // Initial render
+    recalcAndRender();
+  </script>
+  <p>Made By Nashar </p>
+</body>
+</html>
